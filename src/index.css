@@ -1,0 +1,149 @@
+/* google fonts  */
+/* @import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap'); */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+
+/* tailwind css  */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+/* common css  */
+*{
+  box-sizing: border-box;
+}
+
+/* Prevent horizontal scrolling */
+html, body {
+  /* font-family: "Open Sans", sans-serif; */
+  font-family: "Poppins", sans-serif;
+  overflow: visible;
+  margin: 0;
+  padding: 0;
+}
+
+/* color theme  */
+:root {
+  --color-primary: #f25c05;
+  --color-secondary: #261000;
+  --color-pink: #ff084a;
+}
+
+
+/* Custom gradient for background */
+.bg-gradient-to-r {
+  background: linear-gradient(to right, #f25c05, #ff084a);
+}
+
+/* Custom gradient using CSS variables */
+.bg-gradient-custom {
+  background: linear-gradient(to right, var(--color-primary), var(--color-pink));
+}
+
+.bg-secondary {
+  background-color: var(--color-secondary);
+}
+
+/* Gradient text color */
+.text-gradient {
+  background: linear-gradient(to right, var(--color-primary), var(--color-pink));
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+
+
+/* :not(.page-firm-list) ::-webkit-scrollbar {
+  display: none;
+}
+
+
+:not(.page-firm-list) {
+  scrollbar-width: none; 
+  -ms-overflow-style: none;  
+}
+
+
+::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+} */
+
+/* Special animated button */
+.button-animated {
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+  transition: color 0.4s ease;
+}
+
+.button-animated::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 200%;
+  height: 100%;
+  background: linear-gradient(
+    270deg,
+    var(--color-primary),
+    var(--color-pink),
+    var(--color-primary)
+  );
+  transition: transform 0.5s ease;
+  z-index: -1;
+  filter: blur(12px);
+  opacity: 0.7;
+  animation: slideGradient 3s linear infinite;
+}
+
+.button-animated:hover::before {
+  left: 0;
+  animation-play-state: paused;
+  filter: blur(20px);
+  opacity: 1;
+}
+
+@keyframes slideGradient {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+
+
+/* 1. Hide scrollbars globally except inside .page-firm-list */
+:not(.page-firm-list) ::-webkit-scrollbar {
+  display: none;
+}
+:not(.page-firm-list) {
+  scrollbar-width: none;       /* Firefox */
+  -ms-overflow-style: none;    /* IE 10+ */
+}
+
+/* 2. Show scrollbars inside .page-firm-list overflow container */
+.page-firm-list .overflow-x-auto {
+  overflow-x: auto !important; /* Enable horizontal scrolling */
+  scrollbar-width: auto;        /* Firefox */
+  -ms-overflow-style: auto;     /* IE 10+ */
+}
+
+.page-firm-list .overflow-x-auto::-webkit-scrollbar {
+  display: block;
+  height: 10px;                 /* horizontal scrollbar height */
+}
+
+.page-firm-list .overflow-x-auto::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.3);
+  border-radius: 10px;
+}
+
+.page-firm-list .overflow-x-auto::-webkit-scrollbar-track {
+  background: transparent;
+}
